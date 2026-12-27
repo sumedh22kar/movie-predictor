@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block content %}
+<div class="mb-4">
+  <h1 class="mt-2">{{ detail.name }} <small class="text-muted">({{ detail.year }})</small></h1>
+  <div class="mb-3">
+    {% for genre in detail.genres.all %}
+      <span class="badge badge-info mr-1">{{ genre.g_name }}</span>
+    {% endfor %}
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-4 mb-3">
+      {% if detail.image %}
+        <img class="img-fluid rounded shadow-sm" src="{{ detail.image }}" alt="{{ detail.name }}" style="width:100%;max-height:420px;object-fit:cover;" />
+      {% else %}
+        <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded" style="height:360px;">
+          <span>No Poster Available</span>
+        </div>
+      {% endif %}
+    </div>
+    <div class="col-md-8">
+      <div class="card border-success mb-3">
+        <div class="card-body">
+          <h4 class="card-title mb-1">ML Prediction: <span class="text-success">{{ ml_pred.verdict }}</span></h4>
+          <p class="text-muted mb-2">Confidence: <strong>{{ ml_pred.confidence }}%</strong> | Success Index: <strong>{{ ml_pred.score }}/100</strong> | Est. Revenue: <strong>${{ ml_pred.predicted_revenue|intcomma }}</strong></p>
+          <small class="text-muted">Legacy 2019 Rule Comparison: <strong>{{ heuristic.verdict }}</strong> (avg {{ heuristic.raw_avg }})</small>
+        </div>
+      </div>
+
+      {% if yt_tr %}
+        <div class="embed-responsive embed-responsive-16by9 mb-3 rounded shadow-sm bg-dark">
+          <iframe class="embed-responsive-item" src="{{ yt_tr }}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <h3>Movie Information</h3>
+  <table class="table table-striped">
+    <tbody>
+      <tr><th>Title</th><td>{{ detail.name }}</td></tr>
+      <tr><th>Director</th><td>{% if detail.director %}<a href="{% url 'directors_details' detail.director.id %}">{{ detail.director.d_name }}</a>{% else %}Unknown{% endif %}</td></tr>
+      <tr><th>Production Company</th><td>{{ detail.production_company|default:detail.yt_trailer_uploader|default:'—' }}</td></tr>
+      <tr><th>Runtime</th><td>{{ detail.runtime|default:'—' }}</td></tr>
+      <tr><th>Release Year</th><td>{{ detail.year }}</td></tr>
+      <tr><th>Budget</th><td>{% if detail.budget %}${{ detail.budget|intcomma }}{% else %}—{% endif %}</td></tr>
+      <tr><th>Box Office Revenue</th><td>{% if detail.revenue %}${{ detail.revenue|intcomma }}{% else %}—{% endif %}</td></tr>
+      <tr><th>ROI</th><td>{% if detail.roi %}{{ detail.roi }}x{% else %}—{% endif %}</td></tr>
+      <tr><th>Stars</th><td>{% for star in detail.stars.all %}<a href="{% url 'actors_details' star.id %}" class="mr-2">{{ star.s_name }}</a>{% empty %}—{% endfor %}</td></tr>
+      <tr><th>Outline</th><td>{{ detail.outline|default:'—' }}</td></tr>
+      <tr><th>IMDb Meta / Rating</th><td>{{ detail.imdb_meta }} / 100</td></tr>
+      <tr>
+        <th>External Links</th>
+        <td>
+          {% if detail.link %}<a href="{{ detail.link }}" target="_blank" rel="noreferrer" class="mr-3">Database Link</a>{% endif %}
+          {% if detail.yt_trailer_url %}<a href="{{ detail.yt_trailer_url }}" target="_blank" rel="noreferrer">YouTube Trailer</a>{% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="mt-2 mb-3">Search Results{% if keywords %}: "{{ keywords }}"{% endif %}</h1>
+
+<h4>Movies ({{ movies|length }})</h4>
+<div class="row mb-4">
+  {% for movie in movies %}
+  <div class="col-md-6 mb-3">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body d-flex flex-column">
+        <div class="mb-2">
+          {% for genre in movie.genres.all %}
+            <span class="badge badge-success mr-1">{{ genre.g_name }}</span>
+          {% endfor %}
+          {% if movie.predicted_verdict %}
+            <span class="badge badge-warning">{{ movie.predicted_verdict }}</span>
+          {% endif %}
+        </div>
+        <h5 class="card-title mb-1">
+          <a class="text-dark" href="{% url 'details' movie.id %}">{{ movie.name }}</a>
+        </h5>
+        <div class="text-muted small mb-2">{{ movie.year }} · {{ movie.runtime }}</div>
+        <p class="card-text small flex-grow-1">{{ movie.outline|truncatewords:22 }}</p>
+        <a href="{% url 'details' movie.id %}" class="btn btn-outline-success btn-sm align-self-start">More Info</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><p class="text-muted">No matching movies found.</p></div>
+  {% endfor %}
+</div>
+
+{% if stars %}
+<h4>Actors</h4>
+<div class="mb-4">
+  {% for star in stars %}
+    <a href="{% url 'actors_details' star.id %}" class="badge badge-light border p-2 mr-2 mb-2">{{ star.s_name }}</a>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if genres %}
+<h4>Genres</h4>
+<div class="mb-4">
+  {% for g in genres %}
+    <span class="badge badge-info p-2 mr-2 mb-2">{{ g.g_name }} ({{ g.movie_count }})</span>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

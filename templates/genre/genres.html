@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block content %}
+<h1 class="mb-3">Genres Overview</h1>
+<hr>
+<div class="row">
+  {% for g in genres %}
+  <div class="col-md-4 mb-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="card-title mb-0">{{ g.g_name }}</h5>
+          <span class="badge badge-success">{{ g.movie_count }} movies</span>
+        </div>
+        <p class="small text-muted mb-2">{{ g.about|default:"Analyzed genre in MSPS." }}</p>
+        <ul class="list-unstyled small mb-0">
+          <li><strong>Avg Budget:</strong> ${{ g.avg_budget|intcomma }}</li>
+          <li><strong>Avg Revenue:</strong> ${{ g.avg_revenue|intcomma }}</li>
+          <li><strong>Hit Rate:</strong> {{ g.hit_rate }}%</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><p class="text-muted">No genres found.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}
