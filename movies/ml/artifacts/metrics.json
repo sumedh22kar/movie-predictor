@@ -1,0 +1,2339 @@
+{
+  "dataset": {
+    "name": "TMDB 5000 Movie Dataset (2016\u20132017)",
+    "total_clean_movies": 3161,
+    "train_size": 2528,
+    "test_size": 633,
+    "credits_merged": true,
+    "year_min": 1916,
+    "year_max": 2016,
+    "target_definition": {
+      "Flop": "ROI < 1.0x",
+      "Average": "1.0x <= ROI < 2.0x",
+      "Hit": "2.0x <= ROI < 3.5x",
+      "Blockbuster": "ROI >= 3.5x"
+    }
+  },
+  "best_model": {
+    "name": "Logistic Regression",
+    "test_accuracy": 53.55,
+    "macro_f1": 47.4
+  },
+  "regressor": {
+    "name": "Gradient Boosting Regressor (log1p Revenue)",
+    "r2_log_score": 0.6964,
+    "rmse_log": 0.9235,
+    "mae_log": 0.6589
+  },
+  "model_comparison": [
+    {
+      "model": "Logistic Regression",
+      "test_accuracy": 53.55,
+      "cv_accuracy": 53.28,
+      "macro_f1": 47.4,
+      "weighted_f1": 50.54
+    },
+    {
+      "model": "Random Forest",
+      "test_accuracy": 52.76,
+      "cv_accuracy": 52.49,
+      "macro_f1": 46.0,
+      "weighted_f1": 49.3
+    },
+    {
+      "model": "Gradient Boosting",
+      "test_accuracy": 52.29,
+      "cv_accuracy": 51.62,
+      "macro_f1": 46.87,
+      "weighted_f1": 50.11
+    }
+  ],
+  "classes": [
+    "Flop",
+    "Average",
+    "Hit",
+    "Blockbuster"
+  ],
+  "per_class_metrics": [
+    {
+      "label": "Flop",
+      "precision": 53.48,
+      "recall": 67.11,
+      "f1": 59.52,
+      "support": 149
+    },
+    {
+      "label": "Average",
+      "precision": 40.74,
+      "recall": 17.46,
+      "f1": 24.44,
+      "support": 126
+    },
+    {
+      "label": "Hit",
+      "precision": 38.84,
+      "recall": 31.97,
+      "f1": 35.07,
+      "support": 147
+    },
+    {
+      "label": "Blockbuster",
+      "precision": 62.73,
+      "recall": 80.57,
+      "f1": 70.54,
+      "support": 211
+    }
+  ],
+  "confusion_matrix": [
+    [
+      100,
+      12,
+      16,
+      21
+    ],
+    [
+      43,
+      22,
+      37,
+      24
+    ],
+    [
+      29,
+      15,
+      47,
+      56
+    ],
+    [
+      15,
+      5,
+      21,
+      170
+    ]
+  ],
+  "feature_importance": [
+    {
+      "feature": "Vote Volume (log)",
+      "importance": 17.81
+    },
+    {
+      "feature": "TMDB Popularity",
+      "importance": 14.5
+    },
+    {
+      "feature": "Budget (log)",
+      "importance": 13.88
+    },
+    {
+      "feature": "Audience Rating",
+      "importance": 8.37
+    },
+    {
+      "feature": "Release Year",
+      "importance": 8.14
+    },
+    {
+      "feature": "Cast Star Power",
+      "importance": 6.48
+    },
+    {
+      "feature": "Production Studio",
+      "importance": 5.94
+    },
+    {
+      "feature": "Director Track Record",
+      "importance": 5.78
+    },
+    {
+      "feature": "Runtime",
+      "importance": 5.5
+    },
+    {
+      "feature": "Release Month (sin)",
+      "importance": 2.91
+    },
+    {
+      "feature": "Release Month (cos)",
+      "importance": 2.57
+    },
+    {
+      "feature": "Genre Count",
+      "importance": 2.29
+    }
+  ],
+  "class_distribution": [
+    {
+      "verdict": "Flop",
+      "count": 742,
+      "pct": 23.5
+    },
+    {
+      "verdict": "Average",
+      "count": 628,
+      "pct": 19.9
+    },
+    {
+      "verdict": "Hit",
+      "count": 735,
+      "pct": 23.3
+    },
+    {
+      "verdict": "Blockbuster",
+      "count": 1056,
+      "pct": 33.4
+    }
+  ],
+  "genre_stats": [
+    {
+      "genre": "Drama",
+      "count": 726,
+      "avg_budget_m": 27.04,
+      "avg_revenue_m": 74.5,
+      "median_roi": 2.19,
+      "hit_rate": 53.9
+    },
+    {
+      "genre": "Comedy",
+      "count": 621,
+      "avg_budget_m": 27.86,
+      "avg_revenue_m": 85.4,
+      "median_roi": 2.52,
+      "hit_rate": 58.3
+    },
+    {
+      "genre": "Action",
+      "count": 586,
+      "avg_budget_m": 58.38,
+      "avg_revenue_m": 156.07,
+      "median_roi": 1.99,
+      "hit_rate": 49.8
+    },
+    {
+      "genre": "Adventure",
+      "count": 287,
+      "avg_budget_m": 75.63,
+      "avg_revenue_m": 246.94,
+      "median_roi": 2.65,
+      "hit_rate": 60.6
+    },
+    {
+      "genre": "Horror",
+      "count": 188,
+      "avg_budget_m": 17.06,
+      "avg_revenue_m": 67.89,
+      "median_roi": 3.72,
+      "hit_rate": 78.7
+    },
+    {
+      "genre": "Crime",
+      "count": 137,
+      "avg_budget_m": 28.22,
+      "avg_revenue_m": 68.67,
+      "median_roi": 2.14,
+      "hit_rate": 54.0
+    },
+    {
+      "genre": "Other",
+      "count": 129,
+      "avg_budget_m": 26.88,
+      "avg_revenue_m": 69.71,
+      "median_roi": 2.23,
+      "hit_rate": 51.9
+    },
+    {
+      "genre": "Thriller",
+      "count": 115,
+      "avg_budget_m": 39.16,
+      "avg_revenue_m": 101.63,
+      "median_roi": 2.21,
+      "hit_rate": 56.5
+    },
+    {
+      "genre": "Animation",
+      "count": 98,
+      "avg_budget_m": 82.86,
+      "avg_revenue_m": 301.99,
+      "median_roi": 2.66,
+      "hit_rate": 62.2
+    },
+    {
+      "genre": "Fantasy",
+      "count": 91,
+      "avg_budget_m": 64.89,
+      "avg_revenue_m": 187.44,
+      "median_roi": 2.38,
+      "hit_rate": 59.3
+    },
+    {
+      "genre": "Science Fiction",
+      "count": 77,
+      "avg_budget_m": 60.11,
+      "avg_revenue_m": 210.08,
+      "median_roi": 2.84,
+      "hit_rate": 59.7
+    },
+    {
+      "genre": "Romance",
+      "count": 68,
+      "avg_budget_m": 29.86,
+      "avg_revenue_m": 101.83,
+      "median_roi": 2.32,
+      "hit_rate": 52.9
+    },
+    {
+      "genre": "Family",
+      "count": 38,
+      "avg_budget_m": 61.86,
+      "avg_revenue_m": 234.06,
+      "median_roi": 2.82,
+      "hit_rate": 55.3
+    }
+  ],
+  "seasonality": [
+    {
+      "month": "Jan",
+      "count": 184,
+      "avg_revenue_m": 58.72,
+      "hit_rate": 54.9,
+      "median_roi": 2.21
+    },
+    {
+      "month": "Feb",
+      "count": 222,
+      "avg_revenue_m": 81.0,
+      "hit_rate": 52.3,
+      "median_roi": 2.1
+    },
+    {
+      "month": "Mar",
+      "count": 234,
+      "avg_revenue_m": 113.97,
+      "hit_rate": 54.7,
+      "median_roi": 2.13
+    },
+    {
+      "month": "Apr",
+      "count": 217,
+      "avg_revenue_m": 118.78,
+      "hit_rate": 53.0,
+      "median_roi": 2.2
+    },
+    {
+      "month": "May",
+      "count": 243,
+      "avg_revenue_m": 198.01,
+      "hit_rate": 63.0,
+      "median_roi": 2.71
+    },
+    {
+      "month": "Jun",
+      "count": 288,
+      "avg_revenue_m": 204.82,
+      "hit_rate": 68.1,
+      "median_roi": 2.94
+    },
+    {
+      "month": "Jul",
+      "count": 258,
+      "avg_revenue_m": 155.39,
+      "hit_rate": 63.2,
+      "median_roi": 2.66
+    },
+    {
+      "month": "Aug",
+      "count": 278,
+      "avg_revenue_m": 81.27,
+      "hit_rate": 53.2,
+      "median_roi": 2.09
+    },
+    {
+      "month": "Sep",
+      "count": 372,
+      "avg_revenue_m": 62.01,
+      "hit_rate": 43.8,
+      "median_roi": 1.76
+    },
+    {
+      "month": "Oct",
+      "count": 284,
+      "avg_revenue_m": 87.32,
+      "hit_rate": 52.8,
+      "median_roi": 2.15
+    },
+    {
+      "month": "Nov",
+      "count": 251,
+      "avg_revenue_m": 166.21,
+      "hit_rate": 59.8,
+      "median_roi": 2.61
+    },
+    {
+      "month": "Dec",
+      "count": 330,
+      "avg_revenue_m": 152.56,
+      "hit_rate": 63.0,
+      "median_roi": 2.69
+    }
+  ],
+  "budget_revenue_scatter": [
+    {
+      "title": "The Charge of the Light Brigade",
+      "budget_m": 1.2,
+      "revenue_m": 2.74,
+      "roi": 2.28,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Dolphins and Whales: Tribes of the Ocean",
+      "budget_m": 6.0,
+      "revenue_m": 7.52,
+      "roi": 1.25,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Best Years of Our Lives",
+      "budget_m": 2.1,
+      "revenue_m": 23.65,
+      "roi": 11.26,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Frida",
+      "budget_m": 12.0,
+      "revenue_m": 56.3,
+      "roi": 4.69,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Mr. Peabody & Sherman",
+      "budget_m": 145.0,
+      "revenue_m": 272.91,
+      "roi": 1.88,
+      "verdict": "Average"
+    },
+    {
+      "title": "Sands of Iwo Jima",
+      "budget_m": 1.0,
+      "revenue_m": 7.8,
+      "roi": 7.8,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Limbo",
+      "budget_m": 8.0,
+      "revenue_m": 2.0,
+      "roi": 0.25,
+      "verdict": "Flop"
+    },
+    {
+      "title": "History of the World: Part I",
+      "budget_m": 11.0,
+      "revenue_m": 31.67,
+      "roi": 2.88,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Up in the Air",
+      "budget_m": 25.0,
+      "revenue_m": 163.67,
+      "roi": 6.55,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Without a Paddle",
+      "budget_m": 19.0,
+      "revenue_m": 69.63,
+      "roi": 3.66,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Remember the Titans",
+      "budget_m": 30.0,
+      "revenue_m": 136.71,
+      "roi": 4.56,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "New Nightmare",
+      "budget_m": 14.0,
+      "revenue_m": 18.09,
+      "roi": 1.29,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Santa Clause 2",
+      "budget_m": 65.0,
+      "revenue_m": 172.86,
+      "roi": 2.66,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Nine",
+      "budget_m": 80.0,
+      "revenue_m": 53.83,
+      "roi": 0.67,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Harry Potter and the Philosopher's Stone",
+      "budget_m": 125.0,
+      "revenue_m": 976.48,
+      "roi": 7.81,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "A Fistful of Dollars",
+      "budget_m": 0.2,
+      "revenue_m": 14.5,
+      "roi": 72.5,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "I Spit on Your Grave",
+      "budget_m": 2.0,
+      "revenue_m": 0.57,
+      "roi": 0.29,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Seven Years in Tibet",
+      "budget_m": 70.0,
+      "revenue_m": 131.46,
+      "roi": 1.88,
+      "verdict": "Average"
+    },
+    {
+      "title": "Akira",
+      "budget_m": 8.0,
+      "revenue_m": 0.55,
+      "roi": 0.07,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Superman IV: The Quest for Peace",
+      "budget_m": 17.0,
+      "revenue_m": 19.3,
+      "roi": 1.14,
+      "verdict": "Average"
+    },
+    {
+      "title": "Atonement",
+      "budget_m": 30.0,
+      "revenue_m": 129.27,
+      "roi": 4.31,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Easy A",
+      "budget_m": 8.0,
+      "revenue_m": 74.95,
+      "roi": 9.37,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Naked Gun 33\u2153: The Final Insult",
+      "budget_m": 30.0,
+      "revenue_m": 51.13,
+      "roi": 1.7,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Greatest Show on Earth",
+      "budget_m": 4.0,
+      "revenue_m": 36.0,
+      "roi": 9.0,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Larry Crowne",
+      "budget_m": 30.0,
+      "revenue_m": 36.16,
+      "roi": 1.21,
+      "verdict": "Average"
+    },
+    {
+      "title": "Alive",
+      "budget_m": 32.0,
+      "revenue_m": 36.73,
+      "roi": 1.15,
+      "verdict": "Average"
+    },
+    {
+      "title": "Alvin and the Chipmunks",
+      "budget_m": 60.0,
+      "revenue_m": 361.37,
+      "roi": 6.02,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Dark City",
+      "budget_m": 27.0,
+      "revenue_m": 27.2,
+      "roi": 1.01,
+      "verdict": "Average"
+    },
+    {
+      "title": "Creepshow 2",
+      "budget_m": 3.5,
+      "revenue_m": 14.0,
+      "roi": 4.0,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Apocalypse Now",
+      "budget_m": 31.5,
+      "revenue_m": 89.46,
+      "roi": 2.84,
+      "verdict": "Hit"
+    },
+    {
+      "title": "From Paris with Love",
+      "budget_m": 52.0,
+      "revenue_m": 52.83,
+      "roi": 1.02,
+      "verdict": "Average"
+    },
+    {
+      "title": "Intolerable Cruelty",
+      "budget_m": 60.0,
+      "revenue_m": 119.94,
+      "roi": 2.0,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Hobbit: The Battle of the Five Armies",
+      "budget_m": 250.0,
+      "revenue_m": 956.02,
+      "roi": 3.82,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Batman Returns",
+      "budget_m": 80.0,
+      "revenue_m": 280.0,
+      "roi": 3.5,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Charlie's Angels: Full Throttle",
+      "budget_m": 120.0,
+      "revenue_m": 259.18,
+      "roi": 2.16,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Infamous",
+      "budget_m": 13.0,
+      "revenue_m": 1.15,
+      "roi": 0.09,
+      "verdict": "Flop"
+    },
+    {
+      "title": "The 13th Warrior",
+      "budget_m": 160.0,
+      "revenue_m": 61.7,
+      "roi": 0.39,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Revolutionary Road",
+      "budget_m": 35.0,
+      "revenue_m": 75.23,
+      "roi": 2.15,
+      "verdict": "Hit"
+    },
+    {
+      "title": "The Crying Game",
+      "budget_m": 3.71,
+      "revenue_m": 62.55,
+      "roi": 16.88,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Take Me Home Tonight",
+      "budget_m": 19.0,
+      "revenue_m": 6.93,
+      "roi": 0.36,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Life of Pi",
+      "budget_m": 120.0,
+      "revenue_m": 609.02,
+      "roi": 5.08,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Nacho Libre",
+      "budget_m": 32.0,
+      "revenue_m": 80.2,
+      "roi": 2.51,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Shrek the Third",
+      "budget_m": 160.0,
+      "revenue_m": 798.96,
+      "roi": 4.99,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Sin City",
+      "budget_m": 40.0,
+      "revenue_m": 158.73,
+      "roi": 3.97,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Underworld: Evolution",
+      "budget_m": 50.0,
+      "revenue_m": 111.34,
+      "roi": 2.23,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Downfall",
+      "budget_m": 18.34,
+      "revenue_m": 92.18,
+      "roi": 5.03,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Mean Creek",
+      "budget_m": 0.5,
+      "revenue_m": 0.6,
+      "roi": 1.21,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Tourist",
+      "budget_m": 100.0,
+      "revenue_m": 278.73,
+      "roi": 2.79,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Mission: Impossible III",
+      "budget_m": 150.0,
+      "revenue_m": 397.85,
+      "roi": 2.65,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Body of Lies",
+      "budget_m": 70.0,
+      "revenue_m": 113.28,
+      "roi": 1.62,
+      "verdict": "Average"
+    },
+    {
+      "title": "Margin Call",
+      "budget_m": 3.5,
+      "revenue_m": 19.5,
+      "roi": 5.57,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Empire Strikes Back",
+      "budget_m": 18.0,
+      "revenue_m": 538.4,
+      "roi": 29.91,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Space Jam",
+      "budget_m": 80.0,
+      "revenue_m": 250.2,
+      "roi": 3.13,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Maximum Risk",
+      "budget_m": 25.0,
+      "revenue_m": 51.7,
+      "roi": 2.07,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Fever Pitch",
+      "budget_m": 30.0,
+      "revenue_m": 50.45,
+      "roi": 1.68,
+      "verdict": "Average"
+    },
+    {
+      "title": "Source Code",
+      "budget_m": 32.0,
+      "revenue_m": 147.33,
+      "roi": 4.6,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The BFG",
+      "budget_m": 140.0,
+      "revenue_m": 183.35,
+      "roi": 1.31,
+      "verdict": "Average"
+    },
+    {
+      "title": "Adaptation.",
+      "budget_m": 19.0,
+      "revenue_m": 32.8,
+      "roi": 1.73,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Hunger Games: Catching Fire",
+      "budget_m": 130.0,
+      "revenue_m": 847.42,
+      "roi": 6.52,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Blood Diamond",
+      "budget_m": 100.0,
+      "revenue_m": 170.88,
+      "roi": 1.71,
+      "verdict": "Average"
+    },
+    {
+      "title": "Tears of the Sun",
+      "budget_m": 70.0,
+      "revenue_m": 85.63,
+      "roi": 1.22,
+      "verdict": "Average"
+    },
+    {
+      "title": "Casablanca",
+      "budget_m": 0.88,
+      "revenue_m": 10.46,
+      "roi": 11.92,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "A.I. Artificial Intelligence",
+      "budget_m": 100.0,
+      "revenue_m": 235.93,
+      "roi": 2.36,
+      "verdict": "Hit"
+    },
+    {
+      "title": "The Mortal Instruments: City of Bones",
+      "budget_m": 60.0,
+      "revenue_m": 90.57,
+      "roi": 1.51,
+      "verdict": "Average"
+    },
+    {
+      "title": "Independence Day",
+      "budget_m": 75.0,
+      "revenue_m": 816.97,
+      "roi": 10.89,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Queen of the Damned",
+      "budget_m": 35.0,
+      "revenue_m": 45.48,
+      "roi": 1.3,
+      "verdict": "Average"
+    },
+    {
+      "title": "War, Inc.",
+      "budget_m": 5.0,
+      "revenue_m": 1.3,
+      "roi": 0.26,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "budget_m": 140.0,
+      "revenue_m": 655.01,
+      "roi": 4.68,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Wizard of Oz",
+      "budget_m": 2.78,
+      "revenue_m": 33.75,
+      "roi": 12.16,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Insider",
+      "budget_m": 90.0,
+      "revenue_m": 60.29,
+      "roi": 0.67,
+      "verdict": "Flop"
+    },
+    {
+      "title": "After.Life",
+      "budget_m": 4.5,
+      "revenue_m": 3.61,
+      "roi": 0.8,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Stripes",
+      "budget_m": 10.0,
+      "revenue_m": 85.3,
+      "roi": 8.53,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Carnage",
+      "budget_m": 25.0,
+      "revenue_m": 27.6,
+      "roi": 1.1,
+      "verdict": "Average"
+    },
+    {
+      "title": "Star Trek Into Darkness",
+      "budget_m": 190.0,
+      "revenue_m": 467.37,
+      "roi": 2.46,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Moonraker",
+      "budget_m": 34.0,
+      "revenue_m": 210.31,
+      "roi": 6.19,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "A Knight's Tale",
+      "budget_m": 65.0,
+      "revenue_m": 117.49,
+      "roi": 1.81,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Usual Suspects",
+      "budget_m": 6.0,
+      "revenue_m": 23.34,
+      "roi": 3.89,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Fun Size",
+      "budget_m": 14.0,
+      "revenue_m": 11.42,
+      "roi": 0.82,
+      "verdict": "Flop"
+    },
+    {
+      "title": "North Country",
+      "budget_m": 35.0,
+      "revenue_m": 25.22,
+      "roi": 0.72,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Gone with the Wind",
+      "budget_m": 4.0,
+      "revenue_m": 400.18,
+      "roi": 100.04,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Dilemma",
+      "budget_m": 70.0,
+      "revenue_m": 67.11,
+      "roi": 0.96,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Blood Ties",
+      "budget_m": 25.5,
+      "revenue_m": 2.42,
+      "roi": 0.09,
+      "verdict": "Flop"
+    },
+    {
+      "title": "V for Vendetta",
+      "budget_m": 54.0,
+      "revenue_m": 132.51,
+      "roi": 2.45,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Tomorrow Never Dies",
+      "budget_m": 110.0,
+      "revenue_m": 333.01,
+      "roi": 3.03,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Cutthroat Island",
+      "budget_m": 98.0,
+      "revenue_m": 10.02,
+      "roi": 0.1,
+      "verdict": "Flop"
+    },
+    {
+      "title": "A Streetcar Named Desire",
+      "budget_m": 1.8,
+      "revenue_m": 8.0,
+      "roi": 4.44,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Lake House",
+      "budget_m": 40.0,
+      "revenue_m": 114.83,
+      "roi": 2.87,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Dumb and Dumber To",
+      "budget_m": 40.0,
+      "revenue_m": 169.84,
+      "roi": 4.25,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Facing the Giants",
+      "budget_m": 0.1,
+      "revenue_m": 10.18,
+      "roi": 101.78,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Andromeda Strain",
+      "budget_m": 6.5,
+      "revenue_m": 12.38,
+      "roi": 1.9,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Lord of the Rings: The Return of the King",
+      "budget_m": 94.0,
+      "revenue_m": 1118.89,
+      "roi": 11.9,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Star Trek V: The Final Frontier",
+      "budget_m": 30.0,
+      "revenue_m": 70.2,
+      "roi": 2.34,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Ride with the Devil",
+      "budget_m": 38.0,
+      "revenue_m": 0.64,
+      "roi": 0.02,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Gremlins",
+      "budget_m": 11.0,
+      "revenue_m": 153.08,
+      "roi": 13.92,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Lights Out",
+      "budget_m": 4.9,
+      "revenue_m": 44.11,
+      "roi": 9.0,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Halloween 4: The Return of Michael Myers",
+      "budget_m": 5.0,
+      "revenue_m": 17.77,
+      "roi": 3.55,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Brooklyn Rules",
+      "budget_m": 8.0,
+      "revenue_m": 0.46,
+      "roi": 0.06,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Bring It On",
+      "budget_m": 28.0,
+      "revenue_m": 90.45,
+      "roi": 3.23,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Grown Ups 2",
+      "budget_m": 80.0,
+      "revenue_m": 246.98,
+      "roi": 3.09,
+      "verdict": "Hit"
+    },
+    {
+      "title": "The Extra Man",
+      "budget_m": 7.0,
+      "revenue_m": 0.45,
+      "roi": 0.06,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Devil's Due",
+      "budget_m": 7.0,
+      "revenue_m": 36.43,
+      "roi": 5.2,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Robot & Frank",
+      "budget_m": 2.5,
+      "revenue_m": 3.33,
+      "roi": 1.33,
+      "verdict": "Average"
+    },
+    {
+      "title": "Ghost Rider: Spirit of Vengeance",
+      "budget_m": 57.0,
+      "revenue_m": 149.22,
+      "roi": 2.62,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Lethal Weapon 3",
+      "budget_m": 35.0,
+      "revenue_m": 321.73,
+      "roi": 9.19,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Lord of the Rings: The Two Towers",
+      "budget_m": 79.0,
+      "revenue_m": 926.29,
+      "roi": 11.73,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Some Like It Hot",
+      "budget_m": 2.88,
+      "revenue_m": 25.0,
+      "roi": 8.67,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Sweet Sweetback's Baadasssss Song",
+      "budget_m": 0.15,
+      "revenue_m": 15.2,
+      "roi": 101.33,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "A Serious Man",
+      "budget_m": 7.0,
+      "revenue_m": 31.43,
+      "roi": 4.49,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Speed 2: Cruise Control",
+      "budget_m": 160.0,
+      "revenue_m": 164.51,
+      "roi": 1.03,
+      "verdict": "Average"
+    },
+    {
+      "title": "One Night with the King",
+      "budget_m": 20.0,
+      "revenue_m": 13.39,
+      "roi": 0.67,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Event Horizon",
+      "budget_m": 60.0,
+      "revenue_m": 26.67,
+      "roi": 0.44,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Goosebumps",
+      "budget_m": 58.0,
+      "revenue_m": 158.16,
+      "roi": 2.73,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Hercules",
+      "budget_m": 100.0,
+      "revenue_m": 243.4,
+      "roi": 2.43,
+      "verdict": "Hit"
+    },
+    {
+      "title": "The Running Man",
+      "budget_m": 27.0,
+      "revenue_m": 38.12,
+      "roi": 1.41,
+      "verdict": "Average"
+    },
+    {
+      "title": "9",
+      "budget_m": 30.0,
+      "revenue_m": 48.43,
+      "roi": 1.61,
+      "verdict": "Average"
+    },
+    {
+      "title": "Anomalisa",
+      "budget_m": 8.0,
+      "revenue_m": 5.66,
+      "roi": 0.71,
+      "verdict": "Flop"
+    },
+    {
+      "title": "On the Road",
+      "budget_m": 25.0,
+      "revenue_m": 8.78,
+      "roi": 0.35,
+      "verdict": "Flop"
+    },
+    {
+      "title": "The Good Dinosaur",
+      "budget_m": 175.0,
+      "revenue_m": 331.93,
+      "roi": 1.9,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Boondock Saints II: All Saints Day",
+      "budget_m": 8.0,
+      "revenue_m": 10.63,
+      "roi": 1.33,
+      "verdict": "Average"
+    },
+    {
+      "title": "Up",
+      "budget_m": 175.0,
+      "revenue_m": 735.1,
+      "roi": 4.2,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Pitch Black",
+      "budget_m": 23.0,
+      "revenue_m": 53.19,
+      "roi": 2.31,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Insidious",
+      "budget_m": 1.5,
+      "revenue_m": 97.01,
+      "roi": 64.67,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Caddyshack",
+      "budget_m": 6.0,
+      "revenue_m": 39.85,
+      "roi": 6.64,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Hocus Pocus",
+      "budget_m": 28.0,
+      "revenue_m": 39.51,
+      "roi": 1.41,
+      "verdict": "Average"
+    },
+    {
+      "title": "Fury",
+      "budget_m": 68.0,
+      "revenue_m": 211.82,
+      "roi": 3.11,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Hitman",
+      "budget_m": 24.0,
+      "revenue_m": 99.97,
+      "roi": 4.17,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Brave",
+      "budget_m": 185.0,
+      "revenue_m": 538.98,
+      "roi": 2.91,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Exorcist II: The Heretic",
+      "budget_m": 14.0,
+      "revenue_m": 30.75,
+      "roi": 2.2,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Confessions of a Dangerous Mind",
+      "budget_m": 30.0,
+      "revenue_m": 33.01,
+      "roi": 1.1,
+      "verdict": "Average"
+    },
+    {
+      "title": "Volver",
+      "budget_m": 12.9,
+      "revenue_m": 85.58,
+      "roi": 6.63,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Jason Goes to Hell: The Final Friday",
+      "budget_m": 3.0,
+      "revenue_m": 15.94,
+      "roi": 5.31,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Last Exorcism Part II",
+      "budget_m": 5.0,
+      "revenue_m": 15.18,
+      "roi": 3.04,
+      "verdict": "Hit"
+    },
+    {
+      "title": "2 Fast 2 Furious",
+      "budget_m": 76.0,
+      "revenue_m": 236.35,
+      "roi": 3.11,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Big",
+      "budget_m": 18.0,
+      "revenue_m": 151.67,
+      "roi": 8.43,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Only God Forgives",
+      "budget_m": 4.8,
+      "revenue_m": 10.34,
+      "roi": 2.15,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Evan Almighty",
+      "budget_m": 175.0,
+      "revenue_m": 173.0,
+      "roi": 0.99,
+      "verdict": "Flop"
+    },
+    {
+      "title": "K-19: The Widowmaker",
+      "budget_m": 100.0,
+      "revenue_m": 35.17,
+      "roi": 0.35,
+      "verdict": "Flop"
+    },
+    {
+      "title": "The Spy Who Loved Me",
+      "budget_m": 14.0,
+      "revenue_m": 185.44,
+      "roi": 13.25,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Million Dollar Baby",
+      "budget_m": 30.0,
+      "revenue_m": 216.76,
+      "roi": 7.23,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Sky High",
+      "budget_m": 35.0,
+      "revenue_m": 86.37,
+      "roi": 2.47,
+      "verdict": "Hit"
+    },
+    {
+      "title": "The Rite",
+      "budget_m": 37.0,
+      "revenue_m": 96.05,
+      "roi": 2.6,
+      "verdict": "Hit"
+    },
+    {
+      "title": "John Q",
+      "budget_m": 36.0,
+      "revenue_m": 102.24,
+      "roi": 2.84,
+      "verdict": "Hit"
+    },
+    {
+      "title": "The Blues Brothers",
+      "budget_m": 27.0,
+      "revenue_m": 115.23,
+      "roi": 4.27,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Spy Kids 2: The Island of Lost Dreams",
+      "budget_m": 38.0,
+      "revenue_m": 119.72,
+      "roi": 3.15,
+      "verdict": "Hit"
+    },
+    {
+      "title": "The Fifth Element",
+      "budget_m": 90.0,
+      "revenue_m": 263.92,
+      "roi": 2.93,
+      "verdict": "Hit"
+    },
+    {
+      "title": "That Awkward Moment",
+      "budget_m": 8.0,
+      "revenue_m": 26.05,
+      "roi": 3.26,
+      "verdict": "Hit"
+    },
+    {
+      "title": "The Hunger Games",
+      "budget_m": 75.0,
+      "revenue_m": 691.21,
+      "roi": 9.22,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Everything You Always Wanted to Know About Sex *But Were Afraid to Ask",
+      "budget_m": 2.0,
+      "revenue_m": 18.02,
+      "roi": 9.01,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Fifty Shades of Black",
+      "budget_m": 20.0,
+      "revenue_m": 21.16,
+      "roi": 1.06,
+      "verdict": "Average"
+    },
+    {
+      "title": "Summer Catch",
+      "budget_m": 34.0,
+      "revenue_m": 19.69,
+      "roi": 0.58,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Jack and Jill",
+      "budget_m": 79.0,
+      "revenue_m": 149.67,
+      "roi": 1.89,
+      "verdict": "Average"
+    },
+    {
+      "title": "Treasure Planet",
+      "budget_m": 140.0,
+      "revenue_m": 109.58,
+      "roi": 0.78,
+      "verdict": "Flop"
+    },
+    {
+      "title": "An Unfinished Life",
+      "budget_m": 30.0,
+      "revenue_m": 18.62,
+      "roi": 0.62,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Footloose",
+      "budget_m": 8.2,
+      "revenue_m": 80.04,
+      "roi": 9.76,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Fantasia 2000",
+      "budget_m": 80.0,
+      "revenue_m": 90.87,
+      "roi": 1.14,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Last Legion",
+      "budget_m": 67.0,
+      "revenue_m": 25.3,
+      "roi": 0.38,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Assault on Precinct 13",
+      "budget_m": 30.0,
+      "revenue_m": 35.29,
+      "roi": 1.18,
+      "verdict": "Average"
+    },
+    {
+      "title": "Freedom Writers",
+      "budget_m": 21.0,
+      "revenue_m": 41.17,
+      "roi": 1.96,
+      "verdict": "Average"
+    },
+    {
+      "title": "Labor Day",
+      "budget_m": 18.0,
+      "revenue_m": 20.28,
+      "roi": 1.13,
+      "verdict": "Average"
+    },
+    {
+      "title": "Nim's Island",
+      "budget_m": 37.0,
+      "revenue_m": 100.08,
+      "roi": 2.7,
+      "verdict": "Hit"
+    },
+    {
+      "title": "The Godfather",
+      "budget_m": 6.0,
+      "revenue_m": 245.07,
+      "roi": 40.84,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Chocolat",
+      "budget_m": 25.0,
+      "revenue_m": 152.5,
+      "roi": 6.1,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Iron Man 2",
+      "budget_m": 200.0,
+      "revenue_m": 623.93,
+      "roi": 3.12,
+      "verdict": "Hit"
+    },
+    {
+      "title": "The Naked Gun 2\u00bd: The Smell of Fear",
+      "budget_m": 23.0,
+      "revenue_m": 86.93,
+      "roi": 3.78,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "American Beauty",
+      "budget_m": 15.0,
+      "revenue_m": 356.3,
+      "roi": 23.75,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Hell's Angels",
+      "budget_m": 3.95,
+      "revenue_m": 8.0,
+      "roi": 2.03,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Armageddon",
+      "budget_m": 140.0,
+      "revenue_m": 553.8,
+      "roi": 3.96,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Boys and Girls",
+      "budget_m": 16.0,
+      "revenue_m": 20.63,
+      "roi": 1.29,
+      "verdict": "Average"
+    },
+    {
+      "title": "Jack the Giant Slayer",
+      "budget_m": 195.0,
+      "revenue_m": 197.69,
+      "roi": 1.01,
+      "verdict": "Average"
+    },
+    {
+      "title": "Friday the 13th Part 2",
+      "budget_m": 1.25,
+      "revenue_m": 21.72,
+      "roi": 17.38,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Milk",
+      "budget_m": 20.0,
+      "revenue_m": 54.59,
+      "roi": 2.73,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Gangs of New York",
+      "budget_m": 100.0,
+      "revenue_m": 193.77,
+      "roi": 1.94,
+      "verdict": "Average"
+    },
+    {
+      "title": "Resident Evil",
+      "budget_m": 33.0,
+      "revenue_m": 102.98,
+      "roi": 3.12,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Gods and Monsters",
+      "budget_m": 10.0,
+      "revenue_m": 6.45,
+      "roi": 0.65,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Barbershop 2:  Back in Business",
+      "budget_m": 18.0,
+      "revenue_m": 65.07,
+      "roi": 3.62,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Exodus: Gods and Kings",
+      "budget_m": 140.0,
+      "revenue_m": 268.03,
+      "roi": 1.91,
+      "verdict": "Average"
+    },
+    {
+      "title": "United 93",
+      "budget_m": 15.0,
+      "revenue_m": 76.29,
+      "roi": 5.09,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Superhero Movie",
+      "budget_m": 35.0,
+      "revenue_m": 25.87,
+      "roi": 0.74,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Million Dollar Arm",
+      "budget_m": 25.0,
+      "revenue_m": 38.31,
+      "roi": 1.53,
+      "verdict": "Average"
+    },
+    {
+      "title": "Flatliners",
+      "budget_m": 26.0,
+      "revenue_m": 61.49,
+      "roi": 2.36,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Pirates of the Caribbean: At World's End",
+      "budget_m": 300.0,
+      "revenue_m": 961.0,
+      "roi": 3.2,
+      "verdict": "Hit"
+    },
+    {
+      "title": "District B13",
+      "budget_m": 12.0,
+      "revenue_m": 9.58,
+      "roi": 0.8,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Me, Myself & Irene",
+      "budget_m": 51.0,
+      "revenue_m": 149.27,
+      "roi": 2.93,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Return of the Jedi",
+      "budget_m": 32.35,
+      "revenue_m": 572.7,
+      "roi": 17.7,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Keeping the Faith",
+      "budget_m": 30.0,
+      "revenue_m": 37.04,
+      "roi": 1.23,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Chronicles of Riddick",
+      "budget_m": 105.0,
+      "revenue_m": 115.77,
+      "roi": 1.1,
+      "verdict": "Average"
+    },
+    {
+      "title": "Inchon",
+      "budget_m": 46.0,
+      "revenue_m": 5.2,
+      "roi": 0.11,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Midnight Special",
+      "budget_m": 18.0,
+      "revenue_m": 6.21,
+      "roi": 0.35,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Allegiant",
+      "budget_m": 110.0,
+      "revenue_m": 179.25,
+      "roi": 1.63,
+      "verdict": "Average"
+    },
+    {
+      "title": "Harry Potter and the Chamber of Secrets",
+      "budget_m": 100.0,
+      "revenue_m": 876.69,
+      "roi": 8.77,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Takers",
+      "budget_m": 32.0,
+      "revenue_m": 69.06,
+      "roi": 2.16,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Transformers: Revenge of the Fallen",
+      "budget_m": 150.0,
+      "revenue_m": 836.3,
+      "roi": 5.58,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Hotel Transylvania 2",
+      "budget_m": 80.0,
+      "revenue_m": 473.23,
+      "roi": 5.92,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Secret in Their Eyes",
+      "budget_m": 2.0,
+      "revenue_m": 33.97,
+      "roi": 16.98,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Chronicles of Narnia: Prince Caspian",
+      "budget_m": 225.0,
+      "revenue_m": 419.65,
+      "roi": 1.87,
+      "verdict": "Average"
+    },
+    {
+      "title": "Shin Godzilla",
+      "budget_m": 15.0,
+      "revenue_m": 77.0,
+      "roi": 5.13,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Pelican Brief",
+      "budget_m": 45.0,
+      "revenue_m": 195.27,
+      "roi": 4.34,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Monty Python and the Holy Grail",
+      "budget_m": 0.4,
+      "revenue_m": 5.03,
+      "roi": 12.57,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Bad Boys",
+      "budget_m": 19.0,
+      "revenue_m": 141.41,
+      "roi": 7.44,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Haunting",
+      "budget_m": 80.0,
+      "revenue_m": 91.19,
+      "roi": 1.14,
+      "verdict": "Average"
+    },
+    {
+      "title": "Rise of the Guardians",
+      "budget_m": 145.0,
+      "revenue_m": 306.94,
+      "roi": 2.12,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Sholem Aleichem: Laughing In The Darkness",
+      "budget_m": 0.5,
+      "revenue_m": 0.85,
+      "roi": 1.69,
+      "verdict": "Average"
+    },
+    {
+      "title": "Big Trouble",
+      "budget_m": 40.0,
+      "revenue_m": 8.49,
+      "roi": 0.21,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Ice Age",
+      "budget_m": 59.0,
+      "revenue_m": 383.26,
+      "roi": 6.5,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Noah",
+      "budget_m": 125.0,
+      "revenue_m": 362.64,
+      "roi": 2.9,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Vertical Limit",
+      "budget_m": 75.0,
+      "revenue_m": 215.66,
+      "roi": 2.88,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Blade Runner",
+      "budget_m": 28.0,
+      "revenue_m": 33.14,
+      "roi": 1.18,
+      "verdict": "Average"
+    },
+    {
+      "title": "Yes Man",
+      "budget_m": 70.0,
+      "revenue_m": 225.99,
+      "roi": 3.23,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Oliver Twist",
+      "budget_m": 50.0,
+      "revenue_m": 42.09,
+      "roi": 0.84,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Self/less",
+      "budget_m": 26.0,
+      "revenue_m": 30.52,
+      "roi": 1.17,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Exorcism of Emily Rose",
+      "budget_m": 19.0,
+      "revenue_m": 144.22,
+      "roi": 7.59,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "National Lampoon\u2019s Van Wilder",
+      "budget_m": 5.0,
+      "revenue_m": 38.28,
+      "roi": 7.66,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Nanny McPhee and the Big Bang",
+      "budget_m": 35.0,
+      "revenue_m": 93.25,
+      "roi": 2.66,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Just Go with It",
+      "budget_m": 80.0,
+      "revenue_m": 214.92,
+      "roi": 2.69,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Abraham Lincoln: Vampire Hunter",
+      "budget_m": 69.0,
+      "revenue_m": 112.27,
+      "roi": 1.63,
+      "verdict": "Average"
+    },
+    {
+      "title": "Machete Kills",
+      "budget_m": 12.0,
+      "revenue_m": 15.01,
+      "roi": 1.25,
+      "verdict": "Average"
+    },
+    {
+      "title": "It's a Mad, Mad, Mad, Mad World",
+      "budget_m": 9.4,
+      "revenue_m": 60.0,
+      "roi": 6.38,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Max Keeble's Big Move",
+      "budget_m": 12.0,
+      "revenue_m": 17.29,
+      "roi": 1.44,
+      "verdict": "Average"
+    },
+    {
+      "title": "Ray",
+      "budget_m": 40.0,
+      "revenue_m": 124.73,
+      "roi": 3.12,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Airlift",
+      "budget_m": 4.5,
+      "revenue_m": 32.0,
+      "roi": 7.11,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Little Shop of Horrors",
+      "budget_m": 25.0,
+      "revenue_m": 38.75,
+      "roi": 1.55,
+      "verdict": "Average"
+    },
+    {
+      "title": "Human Traffic",
+      "budget_m": 0.6,
+      "revenue_m": 4.0,
+      "roi": 6.67,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Never Say Never Again",
+      "budget_m": 36.0,
+      "revenue_m": 160.0,
+      "roi": 4.44,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Little Vampire",
+      "budget_m": 22.0,
+      "revenue_m": 13.56,
+      "roi": 0.62,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Live Free or Die Hard",
+      "budget_m": 110.0,
+      "revenue_m": 383.53,
+      "roi": 3.49,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Project Almanac",
+      "budget_m": 12.0,
+      "revenue_m": 32.25,
+      "roi": 2.69,
+      "verdict": "Hit"
+    },
+    {
+      "title": "El Mariachi",
+      "budget_m": 0.22,
+      "revenue_m": 2.04,
+      "roi": 9.28,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Lone Survivor",
+      "budget_m": 40.0,
+      "revenue_m": 149.3,
+      "roi": 3.73,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Wackness",
+      "budget_m": 6.0,
+      "revenue_m": 2.9,
+      "roi": 0.48,
+      "verdict": "Flop"
+    },
+    {
+      "title": "The Kite Runner",
+      "budget_m": 20.0,
+      "revenue_m": 73.28,
+      "roi": 3.66,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "You Only Live Twice",
+      "budget_m": 9.5,
+      "revenue_m": 111.58,
+      "roi": 11.75,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Saving Private Ryan",
+      "budget_m": 70.0,
+      "revenue_m": 481.84,
+      "roi": 6.88,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Penguins of Madagascar",
+      "budget_m": 132.0,
+      "revenue_m": 373.55,
+      "roi": 2.83,
+      "verdict": "Hit"
+    },
+    {
+      "title": "The Princess Diaries",
+      "budget_m": 37.0,
+      "revenue_m": 165.34,
+      "roi": 4.47,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Man Who Shot Liberty Valance",
+      "budget_m": 3.2,
+      "revenue_m": 8.0,
+      "roi": 2.5,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Frozen",
+      "budget_m": 150.0,
+      "revenue_m": 1274.22,
+      "roi": 8.49,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Any Given Sunday",
+      "budget_m": 55.0,
+      "revenue_m": 100.23,
+      "roi": 1.82,
+      "verdict": "Average"
+    },
+    {
+      "title": "Escape from the Planet of the Apes",
+      "budget_m": 2.5,
+      "revenue_m": 12.35,
+      "roi": 4.94,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Braveheart",
+      "budget_m": 72.0,
+      "revenue_m": 210.0,
+      "roi": 2.92,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Home Alone 2: Lost in New York",
+      "budget_m": 18.0,
+      "revenue_m": 358.99,
+      "roi": 19.94,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Wraith",
+      "budget_m": 2.7,
+      "revenue_m": 3.5,
+      "roi": 1.3,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Croods",
+      "budget_m": 135.0,
+      "revenue_m": 585.18,
+      "roi": 4.33,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Mambo Italiano",
+      "budget_m": 4.36,
+      "revenue_m": 3.03,
+      "roi": 0.7,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Chicago",
+      "budget_m": 45.0,
+      "revenue_m": 306.78,
+      "roi": 6.82,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "xXx",
+      "budget_m": 70.0,
+      "revenue_m": 277.45,
+      "roi": 3.96,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Burlesque",
+      "budget_m": 55.0,
+      "revenue_m": 89.52,
+      "roi": 1.63,
+      "verdict": "Average"
+    },
+    {
+      "title": "After Earth",
+      "budget_m": 130.0,
+      "revenue_m": 243.84,
+      "roi": 1.88,
+      "verdict": "Average"
+    },
+    {
+      "title": "Alex & Emma",
+      "budget_m": 30.0,
+      "revenue_m": 15.37,
+      "roi": 0.51,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Hesher",
+      "budget_m": 7.0,
+      "revenue_m": 0.38,
+      "roi": 0.05,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Basic",
+      "budget_m": 50.0,
+      "revenue_m": 42.79,
+      "roi": 0.86,
+      "verdict": "Flop"
+    },
+    {
+      "title": "The Incredibles",
+      "budget_m": 92.0,
+      "revenue_m": 631.44,
+      "roi": 6.86,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "(500) Days of Summer",
+      "budget_m": 7.5,
+      "revenue_m": 60.72,
+      "roi": 8.1,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Saw: The Final Chapter",
+      "budget_m": 20.0,
+      "revenue_m": 136.15,
+      "roi": 6.81,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Lord of the Rings: The Fellowship of the Ring",
+      "budget_m": 93.0,
+      "revenue_m": 871.37,
+      "roi": 9.37,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Criminal",
+      "budget_m": 31.5,
+      "revenue_m": 14.71,
+      "roi": 0.47,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Boom Town",
+      "budget_m": 2.0,
+      "revenue_m": 9.17,
+      "roi": 4.59,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "It's Complicated",
+      "budget_m": 85.0,
+      "revenue_m": 219.1,
+      "roi": 2.58,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Secret in Their Eyes",
+      "budget_m": 19.5,
+      "revenue_m": 34.85,
+      "roi": 1.79,
+      "verdict": "Average"
+    },
+    {
+      "title": "Entrapment",
+      "budget_m": 66.0,
+      "revenue_m": 212.4,
+      "roi": 3.22,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Gulliver's Travels",
+      "budget_m": 112.0,
+      "revenue_m": 237.38,
+      "roi": 2.12,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Black Book",
+      "budget_m": 21.0,
+      "revenue_m": 26.19,
+      "roi": 1.25,
+      "verdict": "Average"
+    },
+    {
+      "title": "The Horse Whisperer",
+      "budget_m": 60.0,
+      "revenue_m": 186.88,
+      "roi": 3.11,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Rosemary's Baby",
+      "budget_m": 3.2,
+      "revenue_m": 33.4,
+      "roi": 10.44,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Nightcrawler",
+      "budget_m": 8.5,
+      "revenue_m": 38.7,
+      "roi": 4.55,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Tucker and Dale vs Evil",
+      "budget_m": 5.0,
+      "revenue_m": 5.48,
+      "roi": 1.1,
+      "verdict": "Average"
+    },
+    {
+      "title": "Gridiron Gang",
+      "budget_m": 30.0,
+      "revenue_m": 41.48,
+      "roi": 1.38,
+      "verdict": "Average"
+    },
+    {
+      "title": "Con Air",
+      "budget_m": 75.0,
+      "revenue_m": 224.01,
+      "roi": 2.99,
+      "verdict": "Hit"
+    },
+    {
+      "title": "The Social Network",
+      "budget_m": 40.0,
+      "revenue_m": 224.92,
+      "roi": 5.62,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Lolita",
+      "budget_m": 2.0,
+      "revenue_m": 9.25,
+      "roi": 4.62,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Punch-Drunk Love",
+      "budget_m": 25.0,
+      "revenue_m": 17.0,
+      "roi": 0.68,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Saving Silverman",
+      "budget_m": 22.0,
+      "revenue_m": 19.35,
+      "roi": 0.88,
+      "verdict": "Flop"
+    },
+    {
+      "title": "Shortbus",
+      "budget_m": 2.0,
+      "revenue_m": 5.18,
+      "roi": 2.59,
+      "verdict": "Hit"
+    },
+    {
+      "title": "ParaNorman",
+      "budget_m": 60.0,
+      "revenue_m": 107.14,
+      "roi": 1.79,
+      "verdict": "Average"
+    },
+    {
+      "title": "Walk Hard: The Dewey Cox Story",
+      "budget_m": 35.0,
+      "revenue_m": 18.32,
+      "roi": 0.52,
+      "verdict": "Flop"
+    },
+    {
+      "title": "The Bank Job",
+      "budget_m": 20.0,
+      "revenue_m": 64.82,
+      "roi": 3.24,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Free Birds",
+      "budget_m": 55.0,
+      "revenue_m": 110.0,
+      "roi": 2.0,
+      "verdict": "Hit"
+    },
+    {
+      "title": "Magic Mike XXL",
+      "budget_m": 14.8,
+      "revenue_m": 122.51,
+      "roi": 8.28,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "Fatal Attraction",
+      "budget_m": 14.0,
+      "revenue_m": 320.15,
+      "roi": 22.87,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "No Good Deed",
+      "budget_m": 13.2,
+      "revenue_m": 53.83,
+      "roi": 4.08,
+      "verdict": "Blockbuster"
+    },
+    {
+      "title": "The Bourne Ultimatum",
+      "budget_m": 70.0,
+      "revenue_m": 442.82,
+      "roi": 6.33,
+      "verdict": "Blockbuster"
+    }
+  ]
+}
