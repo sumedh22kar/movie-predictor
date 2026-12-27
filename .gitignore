@@ -163,3 +163,5 @@ media/
 .env
 *.pyc
 __pycache__/
+!frontend/src/lib/
+!frontend/src/lib/**
