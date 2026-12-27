@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --st-navy: #032541;
+  --st-navy-light: #0a3558;
+  --st-teal: #01b4e4;
+  --st-mint: #90cea1;
+}
+
+@layer base {
+  body {
+    background-color: #f8f9fa;
+    color: #1f2937;
+    min-height: 100vh;
+  }
+}
+
+.panel {
+  background-color: #ffffff;
+  border: 1px solid #e3e3e3;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.tmdb-card {
+  background-color: #ffffff;
+  border: 1px solid #e3e3e3;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.tmdb-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -6px rgba(3, 37, 65, 0.18);
+}
+
+.st-navy-bg {
+  background-color: #032541;
+}
+
+.st-hero-bg {
+  background: linear-gradient(125deg, #032541 0%, #07385c 60%, #0b4a6f 100%);
+}
+
+.st-btn-teal {
+  background: linear-gradient(90deg, #01b4e4 0%, #1ed5a9 100%);
+  color: #032541;
+}
+.st-btn-teal:hover {
+  filter: brightness(1.06);
+}
